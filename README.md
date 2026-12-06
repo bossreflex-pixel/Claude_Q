@@ -28,13 +28,13 @@ it is saved and comes back after a restart. Open the pane with `/task-queue`. Ra
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install task-queue --marketplace bossreflex-pixel/task-queue
+/plugin install task-queue --marketplace bossreflex-pixel/Claude_Q
 ```
 
 Answer `y` to add the marketplace, then pick a scope. From a shell:
 
 ```
-claude plugin install task-queue --marketplace bossreflex-pixel/task-queue
+claude plugin install task-queue --marketplace bossreflex-pixel/Claude_Q
 ```
 
-In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `bossreflex-pixel/task-queue`, then Add plugin.
+In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `bossreflex-pixel/Claude_Q`, then Add plugin.
