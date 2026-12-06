@@ -252,15 +252,10 @@ export const register: Register = (on, options) => {
     await change($, d => withLog({ ...d, questions: [...d.questions, q] }, `question added: ${cut(oneLine(text), 60)}`))
     $.ui.toast('Claude added a question for you in the Task queue pane.')
     return {
-      result: { id: q.id, status: 'open' },
-      content: [
-        {
-          type: 'text',
-          text:
-            `Question added to the owner's Task queue pane (#${q.id}). Do not wait for it: carry on with the work ` +
-            'that does not depend on the answer. The answer will be given to you at the start of a later turn.',
-        },
-      ],
+      // An MCP-style tool's result is text (or content blocks), not an object.
+      result:
+        `Question added to the owner's Task queue pane (#${q.id}). Do not wait for it: carry on with the work ` +
+        'that does not depend on the answer. The answer will be given to you at the start of a later turn.',
     }
   })
 

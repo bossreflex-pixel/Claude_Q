@@ -2,6 +2,8 @@
 
 A pane beside the chat with two lists.
 
+![The Task queue pane: a question from Claude with one-click answers, and the task queue](docs/pane.png)
+
 **Questions from Claude.** When Claude has a question that can wait, it puts it here instead of stopping.
 Answer by clicking one of the offered choices or typing your own answer and pressing Enter, or press Dismiss.
 Claude gets your answers together with your next message (or press **Send now**).

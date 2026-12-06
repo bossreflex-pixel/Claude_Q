@@ -1,6 +1,6 @@
 {
   "name": "task-queue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A side pane with two lists: questions Claude has for you (answer or dismiss them there, answers reach Claude at its next turn) and your own queue of future tasks, which can run one after another on their own when you pre-approve them. Pause switch, a limit on automatic tasks in a row, no model calls of its own.",
   "license": "MIT",
   "types": "./types/index.d.ts",
