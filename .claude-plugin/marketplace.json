@@ -1,0 +1,5 @@
+{
+  "name": "task-queue",
+  "owner": { "name": "task-queue" },
+  "plugins": [{ "name": "task-queue", "source": "./" }]
+}
