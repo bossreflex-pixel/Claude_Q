@@ -184,6 +184,23 @@ async function answer($: EngineInterface, id: string, text: string): Promise<voi
   }))
 }
 
+// The owner pressed Send now. A prompt the mod submits itself does not pass through its own prompt.submit
+// hook, so the answers go in the message's own words, and are taken off the list here.
+async function sendAnswersNow($: EngineInterface): Promise<void> {
+  let ready: OwnerQuestion[] = []
+  await change($, d => {
+    ready = d.questions.filter(settled)
+    if (ready.length === 0) return d
+    const ids = new Set(ready.map(q => q.id))
+    return withLog({ ...d, questions: d.questions.filter(q => !ids.has(q.id)) }, `sent Claude ${plural(ready.length, 'answer')}`)
+  })
+  if (ready.length === 0) return
+  const text = `${answersBlock(ready)}
+
+Please continue.`
+  void $.prompt.submit({ text, asUser: true }).catch(() => undefined)
+}
+
 async function dismiss($: EngineInterface, id: string): Promise<void> {
   await change($, d => ({
     ...d,
@@ -393,9 +410,7 @@ export const register: Register = (on, options) => {
                 ✓ {plural(waiting.length, 'answer')} ready: Claude gets {waiting.length === 1 ? 'it' : 'them'} with your next message.
               </Text>
               {!v.isBusy ? (
-                <Button key="send-answers" label="Send now" onPress={() => {
-                  void $.prompt.submit({ text: 'I answered your questions in the Task queue pane. Please continue.', asUser: true })
-                }} />
+                <Button key="send-answers" label="Send now" onPress={() => sendAnswersNow($)} />
               ) : null}
             </Box>
           ) : null}
